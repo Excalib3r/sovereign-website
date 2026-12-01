@@ -1,0 +1,89 @@
+/* Sovereign · loads the website's properties (max 10).
+   1. If SOV_CONFIG.propertiesCsv is set (the Google Sheet's "Publish to web" CSV link), read the Sheet.
+   2. Otherwise, or if the Sheet can't be reached, use the built-in list in assets/properties.js.
+   Usage: SovereignProperties.load().then(list => …)  — each item has the fields described in properties.js. */
+(function () {
+  'use strict';
+  var MAX = 10;
+  var PHOTOS = {
+    'skyline': 'assets/skyline-dusk.jpg', 'skyline dusk': 'assets/skyline-dusk.jpg',
+    'residential tower': 'assets/residential-tower.jpg', 'residential': 'assets/residential-tower.jpg',
+    'office floor': 'assets/office-floor.jpg', 'office': 'assets/office-floor.jpg',
+    'boardroom': 'assets/boardroom.jpg', 'development plot': 'assets/development-plot.jpg', 'plot': 'assets/development-plot.jpg',
+    'desk': 'assets/desk-folio-keys.jpg', 'keys': 'assets/desk-folio-keys.jpg',
+    'redevelopment before': 'assets/redevelopment-before.jpg', 'old building': 'assets/redevelopment-before.jpg',
+    'redevelopment after': 'assets/redevelopment-after.jpg', 'new towers': 'assets/redevelopment-after.jpg'
+  };
+  var TYPES = ['Commercial', 'Residential', 'Plot / land', 'Redevelopment'];
+
+  function csv(text) {
+    var rows = [], row = [], cell = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+      else cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  /* accepts "19.1284, 72.8315", a full Google Maps link with @lat,lng / q=lat,lng / !3dlat!4dlng, or DMS like 19°07'42.5"N 72°49'53.5"E */
+  function coords(s) {
+    s = String(s || '');
+    var m = s.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || s.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) || s.match(/[?&](?:q|query|ll)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i) || s.match(/^\s*(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{2,3}\.\d+)\s*$/);
+    if (m) return [parseFloat(m[1]), parseFloat(m[2])];
+    var d = s.match(/(\d+)°\s*(\d+)'\s*([\d.]+)"?\s*([NS])\D+(\d+)°\s*(\d+)'\s*([\d.]+)"?\s*([EW])/i);
+    if (d) {
+      var la = +d[1] + d[2] / 60 + d[3] / 3600, lo = +d[5] + d[6] / 60 + d[7] / 3600;
+      return [d[4].toUpperCase() === 'S' ? -la : la, d[8].toUpperCase() === 'W' ? -lo : lo];
+    }
+    return null;
+  }
+  function inMumbai(c) { return c && c[0] > 18.85 && c[0] < 19.35 && c[1] > 72.74 && c[1] < 73.12; }
+  function photo(v) {
+    v = String(v || '').trim(); if (!v) return 'assets/skyline-dusk.jpg';
+    if (/^assets\/[\w.-]+\.(jpe?g|png|webp)$/i.test(v)) return v;
+    if (/^https:\/\//i.test(v)) return v;           /* works on your own domain; blocked inside the claude.ai preview */
+    return PHOTOS[v.toLowerCase()] || 'assets/skyline-dusk.jpg';
+  }
+  function fromSheet(text) {
+    var rows = csv(text).filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+    if (rows.length < 2) return [];
+    var head = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+    var col = function (r, names) { for (var i = 0; i < names.length; i++) { var k = head.indexOf(names[i]); if (k > -1) return String(r[k] || '').trim(); } return ''; };
+    var out = [];
+    rows.slice(1).forEach(function (r) {
+      var show = col(r, ['show on website', 'show']).toLowerCase();
+      if (show && show !== 'yes' && show !== 'y' && show !== 'true') return;
+      var name = col(r, ['property name', 'name']); if (!name) return;
+      var c = coords(col(r, ['coordinates (lat, lng)', 'coordinates', 'lat, lng'])) || coords(col(r, ['google maps link', 'google pin', 'pin']));
+      if (!inMumbai(c)) return;                       /* skip rows without a usable Mumbai location */
+      var type = col(r, ['type']); if (TYPES.indexOf(type) < 0) type = 'Commercial';
+      var facts = ['fact 1', 'fact 2', 'fact 3', 'fact 4'].map(function (f) { return col(r, [f]); }).filter(Boolean);
+      var pin = col(r, ['google maps link', 'google pin', 'pin']);
+      if (!/^https:\/\//i.test(pin)) pin = 'https://www.google.com/maps/search/?api=1&query=' + c[0] + '%2C' + c[1];
+      out.push({
+        code: col(r, ['code']) || 'P' + (out.length + 1), name: name, area: col(r, ['area', 'locality']) || '',
+        address: col(r, ['address line', 'address']), type: type, deal: col(r, ['deal']) || '', facts: facts,
+        price: col(r, ['price']) || 'On request', lat: c[0], lng: c[1], pin: pin,
+        photo: photo(col(r, ['photo'])), desc: col(r, ['description', 'desc'])
+      });
+    });
+    return out.slice(0, MAX);
+  }
+  function builtIn() { return (window.SOV_PROPERTIES || []).slice(0, MAX); }
+  function load() {
+    var url = (window.SOV_CONFIG || {}).propertiesCsv;
+    if (!url || !window.fetch) return Promise.resolve(builtIn());
+    var timer, timeout = new Promise(function (res) { timer = setTimeout(function () { res(null); }, 6000); });
+    var req = fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+    return Promise.race([req, timeout]).then(function (t) {
+      clearTimeout(timer);
+      /* Sheet reached: show exactly what it lists (even nothing). Sheet unreachable: built-in copy. */
+      return t ? fromSheet(t) : builtIn();
+    });
+  }
+  window.SovereignProperties = { load: load, max: MAX, parseCoords: coords };
+})();

@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Partner-led leasing, sales, plots and housing-society redevelopment in Mumbai. Office at Lodha Signet, Lower Parel.">
 <meta name="twitter:image" content="https://sovereign-res.com/assets/skyline-dusk.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Sovereign Real Estate Solutions","alternateName":"Sovereign","telephone":"+91-8369625575","email":"sovereign.res@gmail.com","address":{"@type":"PostalAddress","streetAddress":"717, A Wing, Lodha Signet, Senapati Bapat Marg, Lower Parel","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400013","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Mumbai"},"url":"https://sovereign-res.com/","logo":"https://sovereign-res.com/assets/logo-stacked-gold.png","image":"https://sovereign-res.com/assets/skyline-dusk.jpg","sameAs":["https://www.instagram.com/sovereign.mumbai/","https://www.linkedin.com/company/sovereign-mumbai/"]}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Sovereign Real Estate Solutions","alternateName":"Sovereign","telephone":"+91-8369625575","email":"sovereign.res@gmail.com","address":{"@type":"PostalAddress","streetAddress":"717, A Wing, Lodha Signet, Senapati Bapat Marg, Lower Parel","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400013","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Mumbai"},"url":"https://sovereign-res.com/","logo":"https://sovereign-res.com/assets/logo-stacked-gold.png","image":"https://sovereign-res.com/assets/skyline-dusk.jpg"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -398,8 +398,6 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
 .tk-foot{padding:14px 22px 24px;border-top:1px dashed var(--g50);display:grid;gap:6px;text-align:center}
 .tk-num{font-size:.92rem;color:var(--champ)}
 .tk-num a{color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--g50);display:inline-block;padding:10px 0 2px}
-.tk-social{display:flex;justify-content:center;align-items:baseline;gap:14px;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
-.tk-social span{color:var(--gold)}
 .note{margin-top:26px;font-size:.88rem;color:var(--champ);text-align:center;opacity:.9}
 @media (max-width:900px){.booth-grid{grid-template-columns:1fr}.ticket{position:relative;top:0}}
 @media (max-width:520px){.booth{padding:22px 16px}}
@@ -605,20 +603,6 @@ html.splashing.js body{overflow:hidden}
 .pl-t small{font:600 9.5px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--champ);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl svg{width:24px;height:24px;overflow:visible}
 .pm-empty{margin-top:22px;text-align:center;font-family:var(--ital);font-style:italic;font-size:clamp(1.25rem,2vw,1.5rem);color:var(--champ)}
-/* coming soon (shown whenever no properties are listed) */
-.pm.is-soon .pm-bar,.pm.is-soon .pm-ctrl,.pm.is-soon .pm-list,.pm.is-soon .pm-compass{display:none}
-.pm.is-soon .pm-geo{opacity:.5;filter:saturate(.7)}
-.pm.is-soon .pm-map{cursor:default}
-.pm-soon{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);width:min(88%,420px);padding:clamp(26px,4vw,38px) clamp(20px,3vw,32px);display:grid;justify-items:center;gap:14px;text-align:center;background:rgba(4,14,32,.92);border:1px solid var(--gold)}
-.pm-soon::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,162,98,.2);pointer-events:none}
-.pm-soon-t{font:500 clamp(1.7rem,4vw,2.5rem)/1.1 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ivory)}
-.pm-soon .pq-rule{width:120px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.pm-soon-s{font-family:var(--ital);font-style:italic;font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.4;color:var(--champ)}
-.pm-soon .btn{margin-top:6px}
-.mq-row.is-soon{justify-content:center}
-.mq-ctrl[hidden]{display:none}
-.mq-soon .mq-photo img{filter:brightness(.62) saturate(.8)}
-.mq-soon .mq-kind{color:var(--gold)}
 .pm-empty-map{position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%);width:min(86%,380px);padding:22px 20px;text-align:center;background:rgba(4,14,32,.9);border:1px solid var(--gold);font-family:var(--ital);font-style:italic;font-size:1.3rem;line-height:1.35;color:var(--champ);pointer-events:none}
 /* tablet + phone: the card becomes a bottom sheet over the map */
 @media (max-width:979px){
@@ -1037,7 +1021,6 @@ html.mb-lock body{overflow:hidden}
           <div class="tk-foot">
             <p class="tk-num">Or message us directly:<br><a href="https://wa.me/918369625575" target="_blank" rel="noopener">+91 83696 25575</a></p>
             <p class="tk-num"><a href="mailto:sovereign.res@gmail.com">sovereign.res@gmail.com</a></p>
-            <p class="tk-num tk-social"><a href="https://www.instagram.com/sovereign.mumbai/" target="_blank" rel="noopener">Instagram</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/company/sovereign-mumbai/" target="_blank" rel="noopener">LinkedIn</a></p>
           </div>
         </aside>
       </div>
@@ -1055,8 +1038,6 @@ html.mb-lock body{overflow:hidden}
       <div class="contacts">
         <a href="tel:+918369625575"><span>Office · calls and WhatsApp</span><b>+91 83696 25575</b></a>
         <a href="mailto:sovereign.res@gmail.com"><span>Email</span><b>sovereign.res@gmail.com</b></a>
-        <a href="https://www.instagram.com/sovereign.mumbai/" target="_blank" rel="noopener"><span>Instagram</span><b>@sovereign.mumbai</b></a>
-        <a href="https://www.linkedin.com/company/sovereign-mumbai/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Sovereign Real Estate Solutions</b></a>
       </div>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lodha+Signet&amp;query_place_id=ChIJ00FATabP5zsR7jLbwWmFTxs" target="_blank" rel="noopener">Open in Google Maps</a>
     </div>
@@ -1073,7 +1054,7 @@ html.mb-lock body{overflow:hidden}
     <div class="ftr-grid">
       <div><img src="assets/logo-horizontal-gold.png" alt="Sovereign Real Estate Solutions" width="1800" height="509" loading="lazy"><p>Leasing, sale and purchase across commercial, residential, plots and land, and housing-society redevelopment in Mumbai.</p><p style="margin-top:10px">Partners: Satyajit Roy · Shaunak Joshi</p></div>
       <div><h3>Contact</h3><ul><li>717, A Wing, Lodha Signet, Senapati Bapat Marg, Lower Parel, Mumbai 400 013</li><li><a href="tel:+918369625575">+91 83696 25575</a></li><li><a href="mailto:sovereign.res@gmail.com">sovereign.res@gmail.com</a></li></ul></div>
-      <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/sovereign.mumbai/" target="_blank" rel="noopener">Instagram @sovereign.mumbai</a></li><li><a href="https://www.linkedin.com/company/sovereign-mumbai/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://wa.me/918369625575" target="_blank" rel="noopener" class="wa-link">WhatsApp</a></li></ul></div>
+      <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/sovereign.mumbai/" target="_blank" rel="noopener">Instagram @sovereign.mumbai</a></li><li><a href="https://wa.me/918369625575" target="_blank" rel="noopener" class="wa-link">WhatsApp</a></li></ul></div>
     </div>
     <div class="credits">
       <p>Photographs are Sovereign&rsquo;s own; buildings shown are illustrative.</p>
@@ -1964,17 +1945,10 @@ html.mb-lock body{overflow:hidden}
         if (top < 0 || top > window.innerHeight * 0.5) pm.stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: sheetMode() ? 'start' : 'center' });
       }));
     }
-    if (pm.count) pm.count.textContent = n ? `${n} ${n === 1 ? 'property' : 'properties'} on the map` : 'Coming soon';
-    if (pm.introT && !n) pm.introT.textContent = 'Our listings are being prepared and will be pinned here shortly. Until then, a partner can share current options directly.';
+    if (pm.count) pm.count.textContent = n ? `${n} ${n === 1 ? 'property' : 'properties'} on the map` : 'Mandates on request';
+    if (pm.introT && !n) pm.introT.textContent = 'New mandates are added here — ask a partner.';
     if (pm.empty) pm.empty.hidden = true; /* the note sits on the map itself */
-    const sec = $('#mandates');
-    if (sec) sec.classList.toggle('is-soon', !n);
-    if (!n) { const il = $('#pmIntro .lab'); if (il) il.textContent = 'Mandates'; }
-    if (!n) {
-      const lede = $('#mandates .sec-head .lede');
-      if (lede) lede.textContent = 'Our current mandates, pinned across Mumbai, are coming soon.';
-      if (pm.map) pm.map.insertAdjacentHTML('beforeend', '<div class="pm-soon"><p class="lab">Mandates</p><p class="pm-soon-t">Coming soon</p><span class="pq-rule" aria-hidden="true"></span><p class="pm-soon-s">Our listings will be pinned on this map shortly.</p><a class="btn" href="#enquire">Tell us what you need</a></div>');
-    }
+    if (!n && pm.map) pm.map.insertAdjacentHTML('beforeend', '<p class="pm-empty-map">New mandates are added here — ask a partner.</p>');
     size(); Object.assign(view, clampView(fitView())); apply();
     renderRail();
   }
@@ -2052,15 +2026,7 @@ html.mb-lock body{overflow:hidden}
     if (!row) return;
     const ctrl = $('.mq-ctrl'), note = $('#mqEmpty');
     if (!props.length) {
-      if (ctrl) ctrl.hidden = true; if (note) note.hidden = true;
-      const h = $('#listings .sec-head .h2');
-      if (h) h.innerHTML = 'Coming soon<br>to the marquee';
-      const wa = 'https://wa.me/' + (((window.SOV_CONFIG || {}).whatsapp) || '918369625575') + '?text=' + encodeURIComponent("Hello Sovereign, I'd like to know about your current properties.");
-      row.classList.add('is-soon'); row.removeAttribute('tabindex'); row.setAttribute('aria-label', 'Listings coming soon');
-      row.innerHTML = `<li class="mq mq-soon"><div class="mq-sign"><span class="bulbs a" aria-hidden="true"></span><span class="bulbs b" aria-hidden="true"></span><p class="mq-kind">Coming soon</p></div>` +
-        `<div class="mq-photo"><img src="assets/skyline-dusk.jpg" alt="" loading="lazy" width="2000" height="1493"></div>` +
-        `<div class="mq-body"><h3>New listings</h3><p class="mq-loc">Launching shortly</p>` +
-        `<div class="mq-act"><a class="btn wa-link mq-wa" href="${esc(wa)}" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></li>`;
+      row.hidden = true; if (ctrl) ctrl.hidden = true; if (note) note.hidden = false;
       return;
     }
     row.innerHTML = props.map((p, i) =>

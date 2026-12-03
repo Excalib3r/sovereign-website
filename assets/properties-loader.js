@@ -6,13 +6,13 @@
   'use strict';
   var MAX = 10;
   var PHOTOS = {
-    'skyline': 'assets/skyline-dusk.jpg', 'skyline dusk': 'assets/skyline-dusk.jpg',
-    'residential tower': 'assets/residential-tower.jpg', 'residential': 'assets/residential-tower.jpg',
-    'office floor': 'assets/office-floor.jpg', 'office': 'assets/office-floor.jpg',
-    'boardroom': 'assets/boardroom.jpg', 'development plot': 'assets/development-plot.jpg', 'plot': 'assets/development-plot.jpg',
-    'desk': 'assets/desk-folio-keys.jpg', 'keys': 'assets/desk-folio-keys.jpg',
-    'redevelopment before': 'assets/redevelopment-before.jpg', 'old building': 'assets/redevelopment-before.jpg',
-    'redevelopment after': 'assets/redevelopment-after.jpg', 'new towers': 'assets/redevelopment-after.jpg'
+    'skyline': 'assets/skyline-dusk.webp', 'skyline dusk': 'assets/skyline-dusk.webp',
+    'residential tower': 'assets/residential-tower.webp', 'residential': 'assets/residential-tower.webp',
+    'office floor': 'assets/office-floor.webp', 'office': 'assets/office-floor.webp',
+    'boardroom': 'assets/boardroom.webp', 'development plot': 'assets/development-plot.webp', 'plot': 'assets/development-plot.webp',
+    'desk': 'assets/desk-folio-keys.webp', 'keys': 'assets/desk-folio-keys.webp',
+    'redevelopment before': 'assets/redevelopment-before.webp', 'old building': 'assets/redevelopment-before.webp',
+    'redevelopment after': 'assets/redevelopment-after.webp', 'new towers': 'assets/redevelopment-after.webp'
   };
   var TYPES = ['Commercial', 'Residential', 'Plot / land', 'Redevelopment'];
 
@@ -110,7 +110,7 @@
       var cover = photo(col(r, ['photo', 'cover photo', 'main photo']));
       var media = gallery(cover, col(r, ['photos', 'more photos', 'gallery']), col(r, ['videos', 'video']));
       var firstImg = media.filter(function (m) { return m.kind === 'img'; })[0];
-      out[out.length - 1].photo = cover || (firstImg ? firstImg.src : (media[0] && media[0].poster) || 'assets/skyline-dusk.jpg');
+      out[out.length - 1].photo = cover || (firstImg ? firstImg.src : (media[0] && media[0].poster) || 'assets/skyline-dusk.webp');
       out[out.length - 1].media = media;
     });
     return out.slice(0, MAX);

@@ -42,11 +42,48 @@
     return null;
   }
   function inMumbai(c) { return c && c[0] > 18.85 && c[0] < 19.35 && c[1] > 72.74 && c[1] < 73.12; }
+  /* ---- photos & videos ----
+     Photo  : the cover picture — a photo name above, an assets/… file, any https:// image link, or a Google Drive file link.
+     Photos : more pictures — paste several links separated by commas, spaces or new lines (Google Drive file links work).
+     Videos : YouTube links (unlisted is fine), Google Drive video links, or direct .mp4 links.
+     Google Drive files must be shared as "Anyone with the link". */
+  function driveId(u) {
+    if (!/^https:\/\/(drive|docs)\.google\.com\//i.test(u)) return '';
+    var m = u.match(/\/file\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
+    return m ? m[1] : '';
+  }
+  function ytId(u) {
+    var m = u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/i);
+    return m ? m[1] : '';
+  }
+  function image(u) {
+    var id = driveId(u);
+    if (id) return { kind: 'img', src: 'https://lh3.googleusercontent.com/d/' + id + '=w2000', thumb: 'https://lh3.googleusercontent.com/d/' + id + '=w480' };
+    return { kind: 'img', src: u, thumb: u };
+  }
+  function video(u) {
+    var y = ytId(u);
+    if (y) return { kind: 'video', embed: 'https://www.youtube-nocookie.com/embed/' + y + '?autoplay=1&rel=0&playsinline=1', poster: 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg' };
+    var id = driveId(u);
+    if (id) return { kind: 'video', embed: 'https://drive.google.com/file/d/' + id + '/preview', poster: 'https://lh3.googleusercontent.com/d/' + id + '=w1200' };
+    if (/^https:\/\/[^\s?#]+\.(mp4|webm|mov|m4v)(\?[^\s]*)?$/i.test(u)) return { kind: 'file', src: u };
+    return null;
+  }
+  function links(text) { return String(text || '').split(/[\s,]+/).filter(function (u) { return /^https:\/\/[^\s"'<>]+$/i.test(u); }); }
   function photo(v) {
-    v = String(v || '').trim(); if (!v) return 'assets/skyline-dusk.jpg';
+    v = String(v || '').trim(); if (!v) return '';
     if (/^assets\/[\w.-]+\.(jpe?g|png|webp)$/i.test(v)) return v;
-    if (/^https:\/\//i.test(v)) return v;           /* works on your own domain; blocked inside the claude.ai preview */
-    return PHOTOS[v.toLowerCase()] || 'assets/skyline-dusk.jpg';
+    if (/^https:\/\//i.test(v)) return image(v).src;   /* works on your own domain; blocked inside the claude.ai preview */
+    return PHOTOS[v.toLowerCase()] || '';
+  }
+  /* cover first, then the extra photos, then videos (YouTube links in the Photos column count as videos too) */
+  function gallery(cover, photosCell, videosCell) {
+    var items = [], seen = {};
+    var add = function (it) { var k = it && (it.src || it.embed); if (k && !seen[k]) { seen[k] = 1; items.push(it); } };
+    if (cover) add({ kind: 'img', src: cover, thumb: cover.replace(/=w2000$/, '=w480') });
+    links(photosCell).forEach(function (u) { add(ytId(u) ? video(u) : image(u)); });
+    links(videosCell).forEach(function (u) { add(video(u)); });
+    return items;
   }
   function fromSheet(text) {
     var rows = csv(text).filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
@@ -68,8 +105,13 @@
         code: col(r, ['code']) || 'P' + (out.length + 1), name: name, area: col(r, ['area', 'locality']) || '',
         address: col(r, ['address line', 'address']), type: type, deal: col(r, ['deal']) || '', facts: facts,
         price: col(r, ['price']) || 'On request', lat: c[0], lng: c[1], pin: pin,
-        photo: photo(col(r, ['photo'])), desc: col(r, ['description', 'desc'])
+        desc: col(r, ['description', 'desc'])
       });
+      var cover = photo(col(r, ['photo', 'cover photo', 'main photo']));
+      var media = gallery(cover, col(r, ['photos', 'more photos', 'gallery']), col(r, ['videos', 'video']));
+      var firstImg = media.filter(function (m) { return m.kind === 'img'; })[0];
+      out[out.length - 1].photo = cover || (firstImg ? firstImg.src : (media[0] && media[0].poster) || 'assets/skyline-dusk.jpg');
+      out[out.length - 1].media = media;
     });
     return out.slice(0, MAX);
   }
@@ -81,9 +123,9 @@
     var req = fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
     return Promise.race([req, timeout]).then(function (t) {
       clearTimeout(timer);
-      var list = t ? fromSheet(t) : [];
-      return list.length ? list : builtIn();
+      /* Sheet reached: show exactly what it lists (even nothing). Sheet unreachable: built-in copy. */
+      return t ? fromSheet(t) : builtIn();
     });
   }
-  window.SovereignProperties = { load: load, max: MAX, parseCoords: coords };
+  window.SovereignProperties = { load: load, max: MAX, parseCoords: coords, gallery: gallery, photo: photo };
 })();

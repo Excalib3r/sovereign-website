@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{if(sessionStorage.getItem('sovereign-loaded')!=='1')document.documentElement.classList.add('splashing')}catch(e){document.documentElement.classList.add('splashing')}</script>
 <title>Sovereign Real Estate Solutions · Mumbai</title>
 <meta name="description" content="Sovereign Real Estate Solutions: partner-led leasing, sales, plots and housing-society redevelopment in Mumbai. Office at Lodha Signet, Lower Parel.">
 <meta name="color-scheme" content="dark">
@@ -13,15 +14,17 @@
 <meta property="og:site_name" content="Sovereign Real Estate Solutions">
 <meta property="og:title" content="Sovereign Real Estate Solutions · Mumbai">
 <meta property="og:description" content="Partner-led leasing, sales, plots and housing-society redevelopment in Mumbai. Office at Lodha Signet, Lower Parel.">
-<meta property="og:image" content="assets/skyline-dusk.jpg">
+<link rel="canonical" href="https://sovereign-res.com/">
+<meta property="og:url" content="https://sovereign-res.com/">
+<meta property="og:image" content="https://sovereign-res.com/assets/skyline-dusk.jpg">
 <meta property="og:image:alt" content="The Mumbai skyline at dusk">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sovereign Real Estate Solutions · Mumbai">
 <meta name="twitter:description" content="Partner-led leasing, sales, plots and housing-society redevelopment in Mumbai. Office at Lodha Signet, Lower Parel.">
-<meta name="twitter:image" content="assets/skyline-dusk.jpg">
+<meta name="twitter:image" content="https://sovereign-res.com/assets/skyline-dusk.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Sovereign Real Estate Solutions","alternateName":"Sovereign","telephone":"+91-8369625575","email":"sovereign.res@gmail.com","address":{"@type":"PostalAddress","streetAddress":"717, A Wing, Lodha Signet, Senapati Bapat Marg, Lower Parel","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400013","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Mumbai"}}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"Sovereign Real Estate Solutions","alternateName":"Sovereign","telephone":"+91-8369625575","email":"sovereign.res@gmail.com","address":{"@type":"PostalAddress","streetAddress":"717, A Wing, Lodha Signet, Senapati Bapat Marg, Lower Parel","addressLocality":"Mumbai","addressRegion":"Maharashtra","postalCode":"400013","addressCountry":"IN"},"areaServed":{"@type":"City","name":"Mumbai"},"url":"https://sovereign-res.com/","logo":"https://sovereign-res.com/assets/logo-stacked-gold.png","image":"https://sovereign-res.com/assets/skyline-dusk.jpg"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -454,15 +457,25 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
 @media (max-width:640px){.fab{width:50px;height:50px;min-height:50px;padding:0;justify-content:center;right:12px}.fab .t{display:none}}
 
 /* loader */
-.ldr{position:fixed;inset:0;z-index:120;background:var(--mid);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility .6s}
-.ldr.out{opacity:0;visibility:hidden}
-.ldr::before{content:"";position:absolute;inset:16px;border:1px solid var(--g30);pointer-events:none}
-.ldr-in{display:grid;justify-items:center;gap:16px;text-align:center}
-.ldr-in img{width:64px;height:64px}
-.ldr-num{font:400 clamp(3rem,10vw,5.6rem)/1 var(--deco);letter-spacing:.06em;color:var(--ivory);font-variant-numeric:tabular-nums;min-width:4ch}
-.ldr-bar{width:min(260px,60vw);height:1px;background:var(--g30);position:relative;overflow:hidden}
-.ldr-bar i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
-.ldr-lab{min-height:1.5em}
+/* splash: the logo, large, once per visit */
+.splash{display:none;position:fixed;inset:0;z-index:130;place-items:center;overflow:hidden;background:radial-gradient(120% 85% at 50% 44%,#0D2144 0%,#071530 38%,#040E20 72%);transition:opacity .9s var(--ease),visibility .9s;cursor:pointer}
+html.splashing .splash{display:grid;animation:splashBail .6s 6.5s forwards}
+html.splashing.js body{overflow:hidden}
+.splash.out{opacity:0;visibility:hidden}
+.splash-rays{position:absolute;inset:-25%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(200,162,98,.075) 0deg 1.6deg,transparent 1.6deg 10deg);-webkit-mask:radial-gradient(closest-side at 50% 50%,#000 18%,transparent 78%);mask:radial-gradient(closest-side at 50% 50%,#000 18%,transparent 78%);opacity:0;animation:splashRays 2.6s var(--ease) .1s forwards}
+.splash-frame{position:absolute;inset:16px;border:1px solid var(--g30);pointer-events:none;opacity:0;animation:splashFade 1.2s var(--ease) .3s forwards}
+.splash-frame::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,162,98,.14)}
+.splash-zoom{position:relative;width:min(80vw,700px,calc(74vh * 1.41));transition:transform 1s var(--ease)}
+.splash.out .splash-zoom{transform:scale(1.05)}
+.splash-logo{position:relative;opacity:0;transform:scale(.93);filter:blur(12px);animation:splashIn 1.3s var(--ease) .15s forwards}
+.splash-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.splash-shine{position:absolute;inset:0;-webkit-mask:url(assets/logo-stacked-gold.png) center/100% 100% no-repeat;mask:url(assets/logo-stacked-gold.png) center/100% 100% no-repeat;background:linear-gradient(102deg,transparent 42%,rgba(255,247,226,.95) 50%,transparent 58%) no-repeat;background-size:320% 100%;background-position:130% 0;mix-blend-mode:screen;animation:splashShine 1.5s cubic-bezier(.45,.05,.3,1) 1.05s forwards}
+@keyframes splashIn{to{opacity:1;transform:none;filter:none}}
+@keyframes splashRays{from{opacity:0;transform:rotate(-8deg) scale(.9)}to{opacity:1;transform:none}}
+@keyframes splashFade{to{opacity:1}}
+@keyframes splashShine{to{background-position:-30% 0}}
+@keyframes splashBail{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.splash-logo,.splash-rays,.splash-frame{animation:none;opacity:1;transform:none;filter:none}.splash-shine{display:none}.splash.out .splash-zoom{transform:none}}
 .ld .hero-h .ch,.ld .burst-logo{animation-play-state:paused}
 
 /* cursor */
@@ -623,6 +636,42 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
   .pm-list{grid-template-columns:1fr}
 }
 
+/* property photos & videos */
+.pc-open{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:zoom-in}
+.pc-open:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+.pc-badge{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(4,14,32,.82);border:1px solid var(--g50);color:var(--champ);font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.pc-badge svg{width:12px;height:12px}
+.pc-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:rgba(4,14,32,.72);border:1px solid var(--gold);color:var(--gold);pointer-events:none}
+.pc-play svg,.mb-play svg{width:22px;height:22px;margin-left:3px}
+.mbox{position:fixed;inset:0;z-index:140;display:grid;grid-template-rows:auto 1fr auto;background:var(--mid);color:var(--ivory);opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.mbox.open{opacity:1;visibility:visible}
+html.mb-lock body{overflow:hidden}
+.mbox::before{content:"";position:absolute;inset:12px;border:1px solid var(--g30);pointer-events:none}
+.mb-top{display:flex;align-items:center;gap:16px;padding:22px 26px 10px;position:relative}
+.mb-title{margin:0;flex:1;min-width:0;font:500 clamp(.95rem,2.4vw,1.2rem)/1.3 var(--serif);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-count{font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--gold)}
+.mb-x{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--g50);color:var(--ivory);cursor:pointer}
+.mb-x svg,.mb-arrow svg{width:20px;height:20px}
+.mb-stage{position:relative;display:grid;place-items:center;padding:8px 74px;min-height:0;touch-action:pan-y}
+.mb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+.mb-frame{width:min(100%,calc((100dvh - 230px) * 16 / 9));aspect-ratio:16/9;position:relative;background:#000;border:1px solid var(--g30)}
+.mb-frame iframe,.mb-frame video,.mb-frame img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;max-height:none}
+.mb-frame video{object-fit:contain}
+.mb-play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(4,14,32,.15),rgba(4,14,32,.45));border:0;cursor:pointer;color:var(--gold)}
+.mb-play span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(4,14,32,.78);border:1px solid var(--gold);transition:transform .3s var(--ease)}
+.mb-play:hover span{transform:scale(1.06)}
+.mb-play svg{width:30px;height:30px}
+.mb-arrow{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:grid;place-items:center;background:rgba(4,14,32,.7);border:1px solid var(--g50);color:var(--ivory);cursor:pointer;z-index:2}
+.mb-arrow:disabled{opacity:.25;cursor:default}
+.mb-prev{left:22px}.mb-next{right:22px}
+.mb-thumbs{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding:10px 26px 26px;scrollbar-width:none}
+.mb-thumbs::-webkit-scrollbar{display:none}
+.mb-thumbs button{flex:none;position:relative;width:76px;height:50px;padding:0;border:1px solid var(--g30);background:var(--navy) center/cover no-repeat;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.mb-thumbs button[aria-current]{opacity:1;border-color:var(--gold)}
+.mb-thumbs button i{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);background:rgba(4,14,32,.35)}
+.mb-thumbs button i svg{width:14px;height:14px}
+.mb-empty{color:var(--champ);font:italic 400 1.2rem var(--ital)}
+@media (max-width:700px){.mb-stage{padding:6px 12px}.mb-arrow{top:auto;bottom:-6px;margin:0}.mb-prev{left:18px}.mb-next{right:18px}.mb-top{padding:20px 20px 8px}.mb-frame{width:100%}.mb-thumbs{padding:14px 76px 24px;justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){
   .pin-pulse{display:none}
   .pin-med,.pm-card,.pm-intro,.pm-toast{transition:none}
@@ -639,6 +688,7 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true"><div class="splash-rays"></div><div class="splash-frame"></div><div class="splash-zoom"><div class="splash-logo"><img src="assets/logo-stacked-gold.png" alt="" width="1600" height="1134" fetchpriority="high"><span class="splash-shine"></span></div></div></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <svg class="grain" aria-hidden="true" focusable="false"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .95  0 0 0 0 .9  0 0 0 0 .8  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
@@ -1043,35 +1093,28 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
   const WA = 'https://wa.me/918369625575?text=';
   const r2 = n => Math.round(n * 100) / 100;
 
-  /* ---------- Loader: 0 → 100, once per session ---------- */
+  /* ---------- Intro: the logo, large, once per visit ---------- */
   const heroGo = [];
   let heroReady = false;
   const onHero = fn => { if (heroReady) fn(); else heroGo.push(fn); };
   const releaseHero = () => { if (heroReady) return; heroReady = true; doc.classList.remove('ld'); heroGo.splice(0).forEach(fn => { try { fn(); } catch (e) {} }); };
   (() => {
+    const el = $('#splash');
     let seen = false;
     try { seen = sessionStorage.getItem('sovereign-loaded') === '1'; sessionStorage.setItem('sovereign-loaded', '1'); } catch (e) {}
-    if (reduce || seen) { releaseHero(); return; }
-    const ldr = document.createElement('div');
-    ldr.className = 'ldr'; ldr.setAttribute('aria-hidden', 'true');
-    ldr.innerHTML = '<div class="ldr-in"><img src="assets/mark-gold.png" alt="" width="1000" height="1000"><span class="ldr-num">0</span><span class="ldr-bar"><i></i></span><span class="lab ldr-lab">Sovereign · Mumbai</span></div>';
-    document.body.appendChild(ldr);
+    if (seen || !el || !doc.classList.contains('splashing')) { if (el) el.remove(); doc.classList.remove('splashing'); releaseHero(); return; }
     doc.classList.add('ld');
-    const num = ldr.querySelector('.ldr-num'), bar = ldr.querySelector('.ldr-bar i'), lab = ldr.querySelector('.ldr-lab');
-    const t0 = performance.now(), D = 1400;
     let done = false;
     const finish = () => {
       if (done) return; done = true;
-      num.textContent = '100'; bar.style.transform = 'scaleX(1)'; lab.textContent = 'Ready to explore';
-      setTimeout(() => { ldr.classList.add('out'); releaseHero(); setTimeout(() => ldr.remove(), 700); }, 380);
+      el.classList.add('out');
+      setTimeout(releaseHero, reduce ? 0 : 300);
+      setTimeout(() => { el.remove(); doc.classList.remove('splashing'); }, 950);
+      ['keydown', 'wheel', 'touchmove'].forEach(t => window.removeEventListener(t, finish));
     };
-    const tick = now => {
-      const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 2.4);
-      num.textContent = String(Math.round(e * 100)); bar.style.transform = `scaleX(${e.toFixed(3)})`;
-      if (k < 1) requestAnimationFrame(tick); else finish();
-    };
-    requestAnimationFrame(tick);
-    setTimeout(finish, D + 600); /* safety net if rAF is throttled */
+    el.addEventListener('click', finish);
+    ['keydown', 'wheel', 'touchmove'].forEach(t => window.addEventListener(t, finish, { passive: true }));
+    setTimeout(finish, reduce ? 1300 : 2900);
   })();
 
   /* ---------- Sound: jazz-age brass and glass ---------- */
@@ -1180,7 +1223,7 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
   const pref = store.get('sovereign-sound');
   if (sndBtn) sndBtn.addEventListener('click', () => { setSound(!Snd.on, true); if (Snd.on) Snd.chord(); if (invite) invite.classList.remove('show'); });
   if (invite) {
-    if (!pref) setTimeout(() => invite.classList.add('show'), 2400);
+    if (!pref) onHero(() => setTimeout(() => invite.classList.add('show'), 1800));
     $('#inviteOn').addEventListener('click', () => { setSound(true, true); Snd.chord(); invite.classList.remove('show'); });
     $('#inviteOff').addEventListener('click', () => { setSound(false, true); invite.classList.remove('show'); });
   }
@@ -1685,6 +1728,95 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
     req.fields.additional = `Interested in ${p.name} (${p.code})`;
     toForm(req);
   }
+  /* ---- photos & videos for a property ---- */
+  const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>';
+  const ICON_GRID = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="14"/><path d="M3.5 15l5-4.5 4 3.5 3-2.5 5 4"/></svg>';
+  const EMBED_OK = /^https:\/\/(www\.youtube-nocookie\.com\/embed\/[\w-]{11}|drive\.google\.com\/file\/d\/[\w-]{20,}\/preview)(\?[\w=&-]*)?$/;
+  const FILE_OK = /^https:\/\/[^\s"'<>?#]+\.(mp4|webm|mov|m4v)(\?[^\s"'<>]*)?$/i;
+  function cleanMedia(p) {
+    const out = [];
+    (Array.isArray(p.media) ? p.media : []).forEach(m => {
+      if (!m) return;
+      if (m.kind === 'img' && m.src && safeImg(m.src) === m.src) out.push({ kind: 'img', src: m.src, thumb: safeImg(m.thumb || m.src) });
+      else if (m.kind === 'video' && EMBED_OK.test(m.embed || '')) out.push({ kind: 'video', embed: m.embed, poster: safeImg(m.poster || '') });
+      else if (m.kind === 'file' && FILE_OK.test(m.src || '')) out.push({ kind: 'file', src: m.src });
+    });
+    if (!out.length || (p.photo && !out.some(m => m.src === p.photo || m.poster === p.photo))) out.unshift({ kind: 'img', src: safeImg(p.photo), thumb: safeImg(p.photo) });
+    return out;
+  }
+  function mediaLabel(p) {
+    const n = p.media.filter(m => m.kind === 'img').length, v = p.media.length - n;
+    if (p.media.length < 2 && !v) return '';
+    return [n ? `${n} photo${n > 1 ? 's' : ''}` : '', v ? `${v} video${v > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+  }
+  const MBox = (() => {
+    let el = null, list = [], at = 0, opener = null, title = '';
+    const X = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    function build() {
+      el = document.createElement('div');
+      el.className = 'mbox'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'mbTitle');
+      el.innerHTML = `<div class="mb-top"><p class="mb-title" id="mbTitle"></p><span class="mb-count" aria-live="polite"></span><button class="mb-x" type="button" aria-label="Close photos">${X}</button></div>` +
+        `<div class="mb-stage"><button class="mb-arrow mb-prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><div class="mb-slot"></div><button class="mb-arrow mb-next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></div>` +
+        `<div class="mb-thumbs" role="group" aria-label="All photos and videos"></div>`;
+      document.body.appendChild(el);
+      $('.mb-x', el).addEventListener('click', close);
+      $('.mb-prev', el).addEventListener('click', () => go(at - 1));
+      $('.mb-next', el).addEventListener('click', () => go(at + 1));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); close(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); go(at + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(at - 1); }
+        else if (e.key === 'Tab') {
+          const f = $$('button:not([disabled]), iframe, video', el).filter(x => x.offsetParent);
+          if (!f.length) return;
+          if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+        }
+      });
+      let sx = null;
+      const st = $('.mb-stage', el);
+      st.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sx = e.clientX; });
+      st.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(at + (dx < 0 ? 1 : -1)); });
+    }
+    function slide(m, play) {
+      if (m.kind === 'img') return `<img src="${esc(m.src)}" alt="${esc(title)} · photo ${at + 1} of ${list.length}">`;
+      if (m.kind === 'file') return `<div class="mb-frame"><video src="${esc(m.src)}" controls playsinline preload="metadata"></video></div>`;
+      if (play) return `<div class="mb-frame"><iframe src="${esc(m.embed)}" title="${esc(title)} · video" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+      return `<div class="mb-frame">${m.poster ? `<img src="${esc(m.poster)}" alt="" onerror="this.remove()">` : ''}<button class="mb-play" type="button" aria-label="Play video"><span>${ICON_PLAY}</span></button></div>`;
+    }
+    function go(i, play) {
+      if (!list.length) return;
+      at = Math.max(0, Math.min(list.length - 1, i));
+      const m = list[at], slot = $('.mb-slot', el);
+      slot.style.cssText = m.kind === 'img' ? 'display:contents' : 'width:100%;display:grid;place-items:center';
+      slot.innerHTML = slide(m, play);
+      const pb = $('.mb-play', slot);
+      if (pb) pb.addEventListener('click', () => { go(at, true); const f = $('iframe', slot); if (f) f.focus(); });
+      $('.mb-count', el).textContent = `${at + 1} / ${list.length}`;
+      $('.mb-prev', el).disabled = at === 0; $('.mb-next', el).disabled = at === list.length - 1;
+      $$('.mb-thumbs button', el).forEach((b, k) => { if (k === at) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else b.removeAttribute('aria-current'); });
+    }
+    function open(p, i, from) {
+      if (!el) build();
+      list = p.media; title = p.name; opener = from || document.activeElement;
+      $('.mb-title', el).textContent = `${p.code} · ${p.name}`;
+      const th = $('.mb-thumbs', el);
+      th.hidden = list.length < 2;
+      th.innerHTML = list.map((m, k) => `<button type="button" aria-label="${m.kind === 'img' ? 'Photo' : 'Video'} ${k + 1}" style="background-image:url('${esc((m.thumb || m.poster || '').replace(/'/g, '%27'))}')">${m.kind !== 'img' ? `<i>${ICON_PLAY}</i>` : ''}</button>`).join('');
+      $$('button', th).forEach((b, k) => b.addEventListener('click', () => go(k)));
+      go(i || 0);
+      doc.classList.add('mb-lock');
+      requestAnimationFrame(() => { el.classList.add('open'); setTimeout(() => $('.mb-x', el).focus({ preventScroll: true }), 60); });
+    }
+    function close() {
+      if (!el) return;
+      el.classList.remove('open'); doc.classList.remove('mb-lock');
+      setTimeout(() => { if (!el.classList.contains('open')) $('.mb-slot', el).innerHTML = ''; }, 400);
+      if (opener && opener.focus) opener.focus();
+    }
+    return { open };
+  })();
+
   function renderCard(i) {
     const p = props[i], vis = visible(), pos = vis.indexOf(p) + 1;
     const facts = (p.facts || []).filter(Boolean).slice(0, 4);
@@ -1693,7 +1825,10 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
       `<div class="pc-sign"><span class="bulbs a" aria-hidden="true"></span><span class="bulbs b" aria-hidden="true"></span>` +
       `<p class="pc-kind"><b>${esc(p.code)}</b> · ${esc(p.type)}${p.deal ? ' · ' + esc(p.deal) : ''}</p>` +
       `<button class="pc-x" type="button" aria-label="Close property card"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>` +
-      `<div class="pc-photo"><img src="${esc(safeImg(p.photo))}" alt="" width="2000" height="1125"></div>` +
+      `<div class="pc-photo"><img src="${esc(safeImg(p.photo))}" alt="" width="2000" height="1125">` +
+      (p.media[0] && p.media[0].kind !== 'img' ? `<span class="pc-play" aria-hidden="true">${ICON_PLAY}</span>` : '') +
+      (mediaLabel(p) ? `<span class="pc-badge">${ICON_GRID}${esc(mediaLabel(p))}</span>` : '') +
+      `<button class="pc-open" type="button" aria-label="View photos${p.media.some(m => m.kind !== 'img') ? ' and videos' : ''} of ${esc(p.name)}"></button></div>` +
       `<div class="pc-body"><h3 id="pcTitle" tabindex="-1">${esc(p.name)}</h3>` +
       `<p class="pc-addr">${esc(p.address || p.area)}</p>` +
       (p.approx ? '<p class="pc-approx">Approximate location</p>' : '') +
@@ -1713,6 +1848,7 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
     $('.pc-prev', pm.card).addEventListener('click', () => stepSel(-1));
     $('.pc-next', pm.card).addEventListener('click', () => stepSel(1));
     $('.pc-enq', pm.card).addEventListener('click', () => enquire(p));
+    $('.pc-open', pm.card).addEventListener('click', e => MBox.open(p, 0, e.currentTarget));
     pm.card.scrollTop = 0;
   }
   function mark(i) {
@@ -1768,7 +1904,7 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
   function renderProps(list) {
     props = (Array.isArray(list) ? list : []).slice(0, 10).filter(p => p && p.name && isFinite(+p.lat) && isFinite(+p.lng)).map((p, i) => {
       const T = typeOf(p.type), xy = proj(+p.lat, +p.lng);
-      return Object.assign({}, p, { code: p.code || 'P' + (i + 1), type: T.key, tid: T.id, x: xy[0], y: xy[1], price: p.price || 'On request', area: p.area || '' });
+      return Object.assign({}, p, { code: p.code || 'P' + (i + 1), type: T.key, tid: T.id, x: xy[0], y: xy[1], price: p.price || 'On request', area: p.area || '', media: cleanMedia(p) });
     });
     const n = props.length;
     /* legend chips */

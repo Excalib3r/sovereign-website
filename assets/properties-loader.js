@@ -128,4 +128,34 @@
     });
   }
   window.SovereignProperties = { load: load, max: MAX, parseCoords: coords, gallery: gallery, photo: photo };
+
+  /* ---- testimonials (same Google Sheet, "Testimonials" tab) ----
+     Shown only when "Show on website" is Yes AND "Client agreed to publish" is Yes, and there is testimonial text. Max 12. */
+  function testimonialsFrom(text) {
+    var rows = csv(text).filter(function (r) { return r.some(function (c) { return String(c).trim(); }); });
+    if (rows.length < 2) return [];
+    var head = rows[0].map(function (h) { return String(h).trim().toLowerCase(); });
+    var col = function (r, names) { for (var i = 0; i < names.length; i++) { var k = head.indexOf(names[i]); if (k > -1) return String(r[k] || '').trim(); } return ''; };
+    var yes = function (v) { v = String(v || '').toLowerCase(); return v === 'yes' || v === 'y' || v === 'true'; };
+    var out = [];
+    rows.slice(1).forEach(function (r) {
+      if (!yes(col(r, ['show on website', 'show']))) return;
+      if (!yes(col(r, ['client agreed to publish', 'consent', 'agreed to publish']))) return;
+      var quote = col(r, ['testimonial', 'quote', 'review']), name = col(r, ['client name', 'name']);
+      quote = quote.replace(/^[\s"“”'‘’]+|[\s"“”'‘’]+$/g, '');   /* the site adds its own quote mark */
+      if (!quote || !name) return;
+      var rating = parseInt(col(r, ['rating (1–5)', 'rating (1-5)', 'rating']), 10);
+      out.push({ name: name, role: col(r, ['role / company', 'role', 'company']), service: col(r, ['what we helped with', 'service']),
+        area: col(r, ['area', 'locality']), rating: rating >= 1 && rating <= 5 ? rating : 0, quote: quote.slice(0, 900), date: col(r, ['date']) });
+    });
+    return out.slice(0, 12);
+  }
+  function loadTestimonials() {
+    var url = (window.SOV_CONFIG || {}).testimonialsCsv;
+    if (!url || !window.fetch) return Promise.resolve([]);
+    var timer, timeout = new Promise(function (res) { timer = setTimeout(function () { res(null); }, 6000); });
+    var req = fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : null; }).catch(function () { return null; });
+    return Promise.race([req, timeout]).then(function (t) { clearTimeout(timer); return t ? testimonialsFrom(t) : []; });
+  }
+  window.SovereignTestimonials = { load: loadTestimonials, parse: testimonialsFrom };
 })();

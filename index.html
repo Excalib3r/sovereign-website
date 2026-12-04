@@ -344,22 +344,29 @@ section{position:relative;scroll-margin-top:calc(var(--hdr) - 1px)}
 .stories{margin:clamp(70px,9vw,110px) auto 0;max-width:820px;border:1px solid var(--g50);padding:40px 28px;text-align:center;position:relative}
 .stories::before{content:"";position:absolute;inset:6px;border:1px solid rgba(200,162,98,.18);pointer-events:none}
 .stories p.ital{margin-top:12px}
-/* client stories from the Sheet */
-.stories.has-tm{padding:clamp(40px,5vw,56px) clamp(22px,5vw,64px) 34px}
-.tm-quote{position:relative;margin:18px 0 0;min-height:1px}
-.tm-mark{display:block;font:400 clamp(3.2rem,6vw,4.4rem)/.6 var(--serif);color:var(--gold);height:.45em;margin-bottom:10px}
-.tm-text{font-family:var(--ital);font-style:italic;font-size:clamp(1.2rem,2.1vw,1.55rem);line-height:1.45;color:var(--ivory)}
-.tm-stars{margin:20px 0 0;color:var(--gold);letter-spacing:.3em;font-size:14px}
-.tm-who{margin:16px 0 0;font:500 clamp(.95rem,1.4vw,1.1rem)/1.3 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ivory)}
-.tm-meta{margin:6px 0 0;font:500 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--champ)}
-.tm-slide{transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.tm-slide.out{opacity:0;transform:translateY(8px)}
-.tm-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px}
-.tm-nav button.tm-arr{width:42px;height:42px;display:grid;place-items:center;background:none;border:1px solid var(--g50);color:var(--ivory);cursor:pointer}
-.tm-nav button.tm-arr svg{width:18px;height:18px}
-.tm-dots{display:flex;gap:8px}
-.tm-dots button{width:9px;height:9px;padding:0;border:1px solid var(--gold);background:transparent;transform:rotate(45deg);cursor:pointer}
-.tm-dots button[aria-current]{background:var(--gold)}
+/* client stories from the Sheet: a scrolling bar of cards */
+.stories.has-tm{max-width:none;border:0;padding:0;text-align:left}
+.stories.has-tm::before{display:none}
+.stories.has-tm>.lab{text-align:center;margin-bottom:22px}
+.tm-track{position:relative;overflow:hidden;padding:18px 0 26px;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.tm-rail{display:flex;align-items:flex-start;gap:22px;width:max-content;animation:tmScroll var(--tm-dur,60s) linear infinite}
+.tm-track:hover .tm-rail,.tm-track:focus-within .tm-rail{animation-play-state:paused}
+@keyframes tmScroll{to{transform:translateX(-50%)}}
+.tm-card{flex:none;width:min(360px,78vw);margin:0;padding:28px 26px 24px;background:rgba(4,14,32,.72);border:1px solid var(--g30);position:relative;transition:transform .45s var(--ease),opacity .45s var(--ease),border-color .45s,box-shadow .45s;outline:none;cursor:default}
+.tm-card::before{content:"";position:absolute;inset:5px;border:1px solid rgba(200,162,98,.12);pointer-events:none}
+.tm-track:hover .tm-card,.tm-track:focus-within .tm-card{opacity:.42}
+.tm-track .tm-card:hover,.tm-track .tm-card:focus-visible{opacity:1;transform:translateY(-8px) scale(1.04);border-color:var(--gold);box-shadow:0 22px 50px rgba(0,0,0,.45);z-index:2}
+.tm-mark{display:block;font:400 3.2rem/.6 var(--serif);color:var(--gold);height:26px}
+.tm-text{margin:14px 0 0;font-family:var(--ital);font-style:italic;font-size:1.12rem;line-height:1.5;color:var(--ivory);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.tm-card:hover .tm-text,.tm-card:focus-visible .tm-text,.tm-card.open .tm-text{-webkit-line-clamp:unset;display:block}
+.tm-stars{margin:16px 0 0;color:var(--gold);letter-spacing:.26em;font-size:13px}
+.tm-who{margin:12px 0 0;font:500 .98rem/1.3 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--ivory)}
+.tm-meta{margin:5px 0 0;font:500 10.5px/1.55 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--champ)}
+.tm-track.manual{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask:none;mask:none;padding-left:4px;padding-right:4px}
+.tm-track.manual::-webkit-scrollbar{display:none}
+.tm-track.manual .tm-rail{animation:none}
+.tm-track.manual .tm-card{scroll-snap-align:center;opacity:1;transform:none}
+.tm-hint{text-align:center;margin-top:4px;font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--champ);opacity:.7}
 @media (max-width:900px){.plaques{grid-template-columns:minmax(0,640px);justify-content:center}}
 @media (max-width:520px){.plaque{gap:16px;padding:22px 20px;aspect-ratio:auto;min-height:220px}.medal{width:96px}.medal .ini{font-size:1.5rem}.pq-txt h3{font-size:1.3rem}.pq-pin.a,.pq-pin.c{left:14px}.pq-pin.b,.pq-pin.d{right:14px}.pq-pin.a,.pq-pin.b{top:14px}.pq-pin.c,.pq-pin.d{bottom:14px}}
 
@@ -2111,46 +2118,34 @@ html.mb-lock body{overflow:hidden}
     } else renderProps(window.SOV_PROPERTIES || []);
   } catch (e) { renderProps([]); }
 
-  /* ---------- Client stories: testimonials from the Google Sheet ---------- */
+  /* ---------- Client stories: testimonials from the Google Sheet, as a scrolling bar ---------- */
   (() => {
     const box = $('#stories');
     if (!box || !window.SovereignTestimonials) return;
     const esc2 = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     window.SovereignTestimonials.load().then(list => {
       if (!list || !list.length) return;   /* nothing approved yet: keep the placeholder note */
-      let at = 0, timer = null;
-      const many = list.length > 1;
-      box.classList.add('has-tm');
-      box.innerHTML = '<p class="lab">Client stories</p><figure class="tm-quote" aria-live="polite"><div class="tm-slide"></div></figure>' +
-        (many ? '<div class="tm-nav"><button class="tm-arr" type="button" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tm-dots">' +
-          list.map((t, i) => `<button type="button" aria-label="Story ${i + 1} of ${list.length}"></button>`).join('') +
-          '</div><button class="tm-arr" type="button" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg></button></div>' : '');
-      const slide = $('.tm-slide', box), dots = $$('.tm-dots button', box);
-      const draw = i => {
-        const t = list[i];
+      const manual = reduce || !fine;       /* phones and reduced motion: swipe instead of auto-scroll */
+      const card = (t, copy) => {
         const meta = [t.role, [t.service, t.area].filter(Boolean).join(' · ')].filter(Boolean).join(' — ');
-        slide.innerHTML = `<span class="tm-mark" aria-hidden="true">“</span><blockquote class="tm-text">${esc2(t.quote)}</blockquote>` +
+        return `<figure class="tm-card"${copy ? ' aria-hidden="true"' : ' tabindex="0"'}><span class="tm-mark" aria-hidden="true">“</span>` +
+          `<blockquote class="tm-text">${esc2(t.quote)}</blockquote>` +
           (t.rating ? `<p class="tm-stars" aria-label="${t.rating} out of 5">${'★'.repeat(t.rating)}${'☆'.repeat(5 - t.rating)}</p>` : '') +
-          `<figcaption><p class="tm-who">${esc2(t.name)}</p>${meta ? `<p class="tm-meta">${esc2(meta)}</p>` : ''}</figcaption>`;
-        dots.forEach((d, k) => k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+          `<figcaption><p class="tm-who">${esc2(t.name)}</p>${meta ? `<p class="tm-meta">${esc2(meta)}</p>` : ''}</figcaption></figure>`;
       };
-      const go = i => {
-        at = (i + list.length) % list.length;
-        if (reduce) { draw(at); return; }
-        slide.classList.add('out');
-        setTimeout(() => { draw(at); slide.classList.remove('out'); }, 300);
-      };
-      draw(0);
-      if (!many) return;
-      const arrows = $$('.tm-arr', box);
-      arrows[0].addEventListener('click', () => { go(at - 1); restart(); });
-      arrows[1].addEventListener('click', () => { go(at + 1); restart(); });
-      dots.forEach((d, k) => d.addEventListener('click', () => { go(k); restart(); }));
-      const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(at + 1), 9000); };
-      box.addEventListener('mouseenter', () => clearInterval(timer));
-      box.addEventListener('mouseleave', restart);
-      box.addEventListener('focusin', () => clearInterval(timer));
-      restart();
+      let cards = list.map(t => card(t, false)).join('');
+      if (!manual) {
+        /* repeat so the bar is always wider than the screen, then double it for a seamless loop */
+        const reps = Math.max(1, Math.ceil(6 / list.length));
+        let half = cards; for (let i = 1; i < reps; i++) half += list.map(t => card(t, true)).join('');
+        cards = half + list.map(t => card(t, true)).join('').repeat(reps);
+        box.style.setProperty('--tm-dur', `${Math.max(30, list.length * reps * 9)}s`);
+      }
+      box.classList.add('has-tm');
+      box.innerHTML = '<p class="lab">Client stories</p>' +
+        `<div class="tm-track${manual ? ' manual' : ''}" role="region" aria-label="Client testimonials"><div class="tm-rail">${cards}</div></div>` +
+        `<p class="tm-hint" aria-hidden="true">${manual ? 'Swipe to read more' : 'Hover a story to pause and read'}</p>`;
+      if (manual) $$('.tm-card', box).forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
     }).catch(() => {});
   })();
 
